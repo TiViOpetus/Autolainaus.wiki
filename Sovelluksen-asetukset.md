@@ -26,3 +26,4 @@ with open('asetukset.json','rt') as settingsFile:
     rawSettings = settingsFile.read(asetuksetJson)
     asetuksetDict = json.loads(rawSettings)
 ```
+Komennolla `json.loads()` muunnetaan JSON-pohainen data takaisin Python-sanakirjaksi. 
