@@ -12,6 +12,8 @@ asetuksetDict = {
 ```
 Koodikatkelmassa on joitakin tietokantaan liittyviä asetuksia Python-sanakirjana. Kun tiedot tallennetaan levylle, **JSON** on kätevä esitystapa. Sanakirja voidaan muuntaa JSON-objektiksi `json`-kirjaston avulla komennolla `asetuksetJson = json.dumps(asetuksetDict)`.
 
+> :bulb: Pythonin JSON-kirjastosta löytyy myös `load()`- ja `dump()`-metodit. Niille annetaan parameriksi käsiteltävän tiedoston nimi. 
+
 Levylle kirjoittamisessa kannattaa hyödyntää `with`-rakennetta. Se huolehtii tiedoston sulkemisesta ja muistin vapauttamisesta tallennusoperaation jälkeen:
 
 ```python
