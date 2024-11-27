@@ -42,9 +42,9 @@ Koodikatkelmassa `settings.txt`-tiedosto avataan kirjoitustilaan (w). Tiedosto o
 
 | Kirjain | Merkitys |
 |---|---|
-r | lukutila (read)
-w | kirjoitustila (write)
-a | lisäystila (append)
-+ | avaamisen jälkeen tehää useampia operaatioita, esim. `w+` ensin kirjoitetaan, sitten luetaan
-t | tiedoston sisältö on tekstiä, oletus voi jättää tarvittaessa pois
-b | tiedosto sisältää binääridataa, kuvat, äänet tms.
+`r` | lukutila (read)
+`w` | kirjoitustila (write)
+`a` | lisäystila (append)
+`+` | avaamisen jälkeen tehää useampia operaatioita, esim. `w+` ensin kirjoitetaan, sitten luetaan
+`t` | tiedoston sisältö on tekstiä, oletus voi jättää tarvittaessa pois
+`b` | tiedosto sisältää binääridataa, kuvat, äänet tms.
