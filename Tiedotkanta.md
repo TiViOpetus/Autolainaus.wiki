@@ -7,3 +7,5 @@ Tietokanta koostuu kahdesta pääkäsitteestä `lainaaja` ja `auto`. Välittäv�
 
 # Tietokannan hallintajärjestelmä
 Sovelluksen tietokannaksi on ennalta valittu **PostgreSQL**, joka on valmiiksi asennettuna työasemissa. Hallinta tapahtuu **PG-Admin**-ohjelman avulla. 
+
+> :bulb: opekoneeseen on asennettu myös PostgreSQL versio 17. Se käyttää porttia `5433` ja salasana on se tuttu vakiosalasana
