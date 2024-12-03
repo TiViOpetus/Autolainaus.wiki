@@ -19,7 +19,9 @@ Jos `_ui.py`-tiedostoa ei muodostu, sen voi myös tehdä komentoriviltä `pyside
 
 Ohjelmisto hyödyntää **PostgreSQL**-tietokantapalvelinta. Siinä on kaksi erillistä sovellusta:
 
-1. Opiskelijan sovellus, joka mahdollistaa ainoastaa auton lainaamisen ja palauttamisen. Sen pääikkunan sisältö on määritelty tiedostossa `vehicleLending.ui`. Python kielelle käännetty tiedosto on `vehicleLending_ui.py` ja varsinainen ohjelmatiedosto `vehicleLending.py`
+![Sovellukset ja tietokanta](https://github.com/TiViOpetus/Autolainaus/blob/development/docs/pictures/Riippuvuudet-Sovellukset.drawio.png)
+
+1. Opiskelijan sovellus, joka mahdollistaa ainoastaa auton lainaamisen ja palauttamisen. Sen pääikkunan sisältö on määritelty tiedostossa `vehicleLending.ui`. Python kielelle käännetty tiedosto on `lending_ui.py` ja varsinainen ohjelmatiedosto `lending.py`
 2. Opettajan sovellus, joka mahdollistaa uusien opiskelijoiden ja autojen rekisteröinnin. Pääikkuna on `administrative.ui`. Python kielelle käännetty tiedosto on `administrative_ui.py` ja varsinainen ohjelmatiedosto `administrative.py`
 
 Lisäksi sovellukset käyttävät yhteisiä moduuleita, jotka ilmenevät seuraavasta taulukosta:
@@ -28,3 +30,7 @@ Lisäksi sovellukset käyttävät yhteisiä moduuleita, jotka ilmenevät seuraav
 |---|---|
 `cipher.py` | Moduuli, jonka funktioiden avulla salataan ja puretaan asetustiedostoissa olevat salasanat
 `settings.json` | Tietokantapalvelimen astukset on tallennettu JSON-objektiin
+
+Tiedostojen väliset riippuvuudet ilmenevät seuraavasta kaaviosta:
+
+![Moduulien väliset riippuvuudet](https://github.com/TiViOpetus/Autolainaus/blob/development/docs/pictures/Riippuvuudet-Moduulit.drawio.png)
