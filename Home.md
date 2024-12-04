@@ -21,7 +21,7 @@ Ohjelmisto hyödyntää **PostgreSQL**-tietokantapalvelinta. Siinä on kaksi eri
 
 ![Sovellukset ja tietokanta](https://github.com/TiViOpetus/Autolainaus/blob/development/docs/pictures/Riippuvuudet-Sovellukset.drawio.png)
 
-1. Opiskelijan sovellus, joka mahdollistaa ainoastaa auton lainaamisen ja palauttamisen. Sen pääikkunan sisältö on määritelty tiedostossa `vehicleLending.ui`. Python kielelle käännetty tiedosto on `lending_ui.py` ja varsinainen ohjelmatiedosto `lending.py`
+1. Opiskelijan sovellus, joka mahdollistaa ainoastaa auton lainaamisen ja palauttamisen. Sen pääikkunan sisältö on määritelty tiedostossa `lending.ui`. Python kielelle käännetty tiedosto on `lending_ui.py` ja varsinainen ohjelmatiedosto `lending.py`
 2. Opettajan sovellus, joka mahdollistaa uusien opiskelijoiden ja autojen rekisteröinnin. Pääikkuna on `administrative.ui`. Python kielelle käännetty tiedosto on `administrative_ui.py` ja varsinainen ohjelmatiedosto `administrative.py`
 
 Lisäksi sovellukset käyttävät yhteisiä moduuleita, jotka ilmenevät seuraavasta taulukosta:
