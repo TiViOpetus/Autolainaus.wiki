@@ -18,3 +18,21 @@ Pahantahtoinen käyttäjä hyödyntää SQL-injektiota syöttämällä datan lis
 INSERT INTO asiakas (nimi, ika) VALUES ('Jonne Janttari', 17); DELETE FROM asiakas --)
 ```
 Koodikatkelmassa hakkeri on syöttänyt käyttöliittymän lineEdit-elementiin tiedon, mutta sen lisäksi myös muita merkkejä. Luvun `17` perään on syötetty ylimääräinen `)` Se päättää alkuperäisen lauseen. `;`:n jälkeen on kirjoitettu toinen komento, jolla taulun tiedot pyyhitään. Jotta alkuperäisen koodin päättävä sulje ei aiheuttaisi virheilmoitusta haittakoodin perään on lisätty kommentin tunniste `--`
+
+# Sovelluksen koventaminen
+Sovellusta tehtäessä mahdolliset injektioyritykset on pidettävä mielessä. Kaikelta ei kuitenkaan voi suojautua, jolloin riskianalyysin tekeminen on järkevää. Jos kyseessä on räätälöity työpöytä sovellus, jota käyttävät luotettavat ihmiset suojautumiseen riittää käyttöoikeuksien minimointi: ei anneta sovellukselle tai käyttäjälle yhtään enempää oikeuksia, kuin käyttämiseen tarvitaan. Oletuskäyttäjätunnukset ja salasanat ovat luonnollisesti kiellettyjä.
+
+## 1. Tietokannan hallintajärjestelmän suojauskeinot:
+* Sovellukselle tai sen käyttäjälle annetaan minimioikeudet
+* Korvataan SQL-lauseet **proseduureilla** ja **funktioilla** tietojen päivityksissä
+* Tehdään haut näkymien kautta, joilla voi olla pelkkä lukuoikeus
+
+## 2. Käytetään tietokantakirjaston tai ORM:n valmiita funktioita:
+* Ei muodosteta suoraan upotettuja SQL-lauseita ohjelmakoodiin
+
+## 3. Kirjoitetaan omaan koodiin tarkistukset injektioiden varalta:
+* Poistetaan elemettien merkkijonoista erikoismerkit `;`,  `'` tai `--`
+* Tehdään tarvittaessa sanakirja SQL-komennoista ja poistetaan ne käyttöliittymästä saatavista merkkijonoista
+
+
+
