@@ -7,7 +7,7 @@ Sovelluskehittäjän ajatus SQL-lauseesta ja käyttöliittymästä, jolla lisät
 ![image](https://github.com/user-attachments/assets/02876560-6c6c-42f6-ba38-911ee09ae28d)
 
 ```sql
-INSERT INTO asiakas (nimi, ika) VALUES ('Jonne Janttari', 17)
+INSERT INTO asiakas (nimi, ika) VALUES ('Kunto Kalpa', 57)
 ```
 Pahantahtoinen käyttäjä hyödyntää SQL-injektiota syöttämällä datan lisäksi myös SQL-koodia:
 
