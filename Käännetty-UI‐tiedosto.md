@@ -74,3 +74,4 @@ window.show()
 # Käynnistetään sovellus ja tapahtumienkäsittelijä
 app.exec()
 ```
+Ensin luodaan `QApplication`-vimpain (widget), jolle voidaan tarvittaessa välittää parametreja `sys`-kirjaston avulla. Kun sovellus on luotu, sille tehdään ikkuna luomalla `MainWindow`-luokasta uusi olio, joka yleensä nimetään ikkunaksi `window`. Nimellä ei ole käytännön merkitystä. Qt-sovelluksissa ikkunat ovat näkymättömiä, kunnes ne aktivoidaan `show()`-metodilla. Viimeisenä komentona kutsutaan sovelluksen `exec()` tai `_exe()`-metodia. Pyhton 3.x versioissa voi käyttää `exec()`-metodia vanhemmissa pitää käyttää `_exec()`-metodia, koska pythonin vanhoissa verisoissa exec oli varattu sana.
