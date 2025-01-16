@@ -35,3 +35,26 @@ class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
 Ohjelman alussa ladataan tarvittavat kirjastot ja moduulit, joiden joukossa on käännetty käyttöliittymä `mainWindow_ui.py`. Sen jälkeen määritellään luokka `MainWindow`, joka perii kahden eri luokan ominaisuudet ja metodit: `QMainWindow` on PySide:n luokka, joka pitää sisällään pääohjelman vaatimat toiminnot. `Ui_MainWindow`-luokka kuuluun käännettyyn käyttöliittymään ja tuo kaikki käyttöliittymän elementit pääohjelmaan.
 
 Varsinainen käyttöliittymä luodaan `MainWindow`-luokan olioihin ominaisuutena `self.ui = Ui_Mainwindow()` komennolla, jossa kutsutaan käännetyn käyttöliittymän konstruktorimetodia. Käyttöliittymä ei kuitenkaan ole suoraan käytettävissä, vaan se aktivoidaan metodilla `self.ui.setupUi(self)`.
+
+## Käyttöliittymän toimintojen ohjelmointi
+
+Kun käyttäjä painaa hiiren painikkeita tai käyttää näppäimistöä syntyy ns. **Event** (taphatuma). Kun se yhdistetään käyttöliittymäelementtiin, jonka kohdalla se on tapahtunut saadaan ns. **Signal** (signaali). Sen tarkoituksena on aikaansaada jokin toiminto, joita Qt kutsuu nimellä **Slot**. Se on yksinkertaisesti metodi, jota kutsutaan, kuten seuraavassa esimerkissä on tehty (jatkoa edell. koodikatkelmalle):
+
+```python
+# OHJELMOIDUT SIGNAALIT
+        # ---------------------
+        
+        # Kun Tulosta-painiketta on klikattu, kutsutaan updatePrintedLabel-metodia
+        self.ui.tulostaPushButton.clicked.connect(self.updatePrintedLabel)
+
+        
+   
+   
+    # OHJELMOIDUT SLOTIT
+    # ------------------
+
+    # Muutetaan tulostettuLabel:n sisältö: teksti ja väri
+    def updatePrintedLabel(self):
+        self.ui.tulostettuLabel.setText('Tulostettu')
+```
+Esimerkissä käyttöliittymäelementin nimi on `tulostaPushButton` ja tapahtuma on `clicked` (hiiren 1-napin painallus). Se kutsuu metodia `updatePrintedLabel(self)`, joka muuttaa käyttöliittymässä olevan tekstin `tulostettuLabel` sisällöksi merkkijonon `'Tulostettu'`.
