@@ -11,6 +11,12 @@ Sovelluksen tietokannaksi on ennalta valittu **PostgreSQL**, joka on valmiiksi a
 > :bulb: opekoneeseen on asennettu myös PostgreSQL versio 17. Se käyttää porttia `5433` ja salasana on se tuttu vakiosalasana
 
 ```
+
+# Tietokannan palautus
+Tämänhetkisessä PGAdmin-sovelluksessa on virhe, jonka takia skriptiä, jolla tietokanta luodaan ei voi suorittaa. Myöskään tietokanan varmuuskopiota ei voi suoraan palauttaa. Tästä syytä tietokanta on luotava uudelleen graafisesta käyttöliittymästä käsin. Seuraavassa kuvassa on oikea asetukset:
+
+![image](https://github.com/user-attachments/assets/0e088511-2e05-49e9-8f2b-1c5838f7cbbe)
+
 Installation Directory: C:\Program Files\PostgreSQL\17
 Server Installation Directory: C:\Program Files\PostgreSQL\17
 Data Directory: C:\Program Files\PostgreSQL\17\data
