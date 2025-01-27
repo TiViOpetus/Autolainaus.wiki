@@ -11,12 +11,6 @@ Sovelluksen tietokannaksi on ennalta valittu **PostgreSQL**, joka on valmiiksi a
 > :bulb: opekoneeseen on asennettu myös PostgreSQL versio 17. Se käyttää porttia `5433` ja salasana on se tuttu vakiosalasana
 
 ```
-
-# Tietokannan palautus
-Tämänhetkisessä PGAdmin-sovelluksessa on virhe, jonka takia skriptiä, jolla tietokanta luodaan ei voi suorittaa. Myöskään tietokanan varmuuskopiota ei voi suoraan palauttaa. Tästä syytä tietokanta on luotava uudelleen graafisesta käyttöliittymästä käsin. Seuraavassa kuvassa on oikea asetukset:
-
-![image](https://github.com/user-attachments/assets/0e088511-2e05-49e9-8f2b-1c5838f7cbbe)
-
 Installation Directory: C:\Program Files\PostgreSQL\17
 Server Installation Directory: C:\Program Files\PostgreSQL\17
 Data Directory: C:\Program Files\PostgreSQL\17\data
@@ -31,3 +25,22 @@ Installation Log: C:\Users\MikaVainio\AppData\Local\Temp\install-postgresql.log
 ```
 
 > :bulb: Jos SQL Power Architect -ohjelma hukkaa tietokanta-ajureita, poista `pl.ini`-tiedosto ja käynnistä ohjelma uudelleen. Tiedosto on käyttäjän profiilipolussa esim. `C:\Users\MikaVainio\pl.ini`. Polkumääritys löytyy ohjelman valikosta: `File - User Preferences - General`
+
+# Tietokannan palautus
+Tämänhetkisessä PGAdmin-sovelluksessa on virhe, jonka takia skriptiä, jolla tietokanta luodaan ei voi suorittaa. Myöskään tietokanan varmuuskopiota ei voi suoraan palauttaa. Tästä syytä tietokanta on luotava uudelleen graafisesta käyttöliittymästä käsin. Seuraavassa kuvassa on oikea asetukset:
+
+![image](https://github.com/user-attachments/assets/0e088511-2e05-49e9-8f2b-1c5838f7cbbe)
+
+Graafinen käyttöliittymä luo seuraavan skriptin tietokannan luomiseksi:
+```sql
+CREATE DATABASE autolainaus
+    WITH
+    OWNER = postgres
+    TEMPLATE = template0
+    ENCODING = 'WIN1252'
+    LC_COLLATE = 'Finnish_Finland.1252'
+    LC_CTYPE = 'Finnish_Finland.1252'
+    LOCALE_PROVIDER = 'libc'
+    CONNECTION LIMIT = -1
+    IS_TEMPLATE = False;
+```
