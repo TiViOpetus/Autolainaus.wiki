@@ -32,8 +32,14 @@ Lisäksi sovellukset käyttävät yhteisiä moduuleita, jotka ilmenevät seuraav
 
 | Tiedosto | Käyttötarkoitus |
 |---|---|
+`barcode.py` | Moduuli, joka muodostaa viivakoodin ja siihen liittyvät tarkisteet. Avaimenperien tulostamiseen.
 `cipher.py` | Moduuli, jonka funktioiden avulla salataan ja puretaan asetustiedostoissa olevat salasanat
-`settings.json` | Tietokantapalvelimen astukset on tallennettu JSON-objektiin
+`dbOperations.py` | Moduuli, joka mahdollistaa tietojen lukemisen, tallentamisen ja muuttamisen tietokantapalvelimella.
+`identityCheck2.py` | Moduuli henkilötunnusten oikeellisuuden tarkistamiseen.
+`sound.py`| Moduuli äänipalauteen antamiseen
+`settings.json` | Tietokantapalvelimen astukset on tallennettu JSON-objektiin.
+
+Moduulit on tallennettu kirjastoksi kansioon `lendingModules`. Jotta kansiota voi käyttää kirjastona sinne on luotava `__init__.py`-tiedosto.
 
 Tiedostojen väliset riippuvuudet ilmenevät seuraavasta kaaviosta:
 
