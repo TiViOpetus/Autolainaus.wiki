@@ -7,8 +7,7 @@ Komentorivityökalun lisäksi uusin QtDesigner mahdollistaa Python-koodin kopioi
 
 > :warning: VS Coden päivitysten jälkeen laajennus ei vältämättä toimi ilman editorin ja uudelleen käynnistämistä. Laajennus avaa seuraavan ikkun käynnistyttyään.
 
-![image](https://github.com/user-attachments/assets/29d8af81-1507-49a1-ad04-6a13af4e86e5)
-
+![image](https://github.com/user-attachments/assets/3d2d15dd-0cb9-4cab-bb77-2935d74fdc4b)
 
 ## Varsinaisen sovelluksen ja käyttöliittymän yhdistäminen
 Jos alkuperäistä käyttöliittymää `mainWindow.ui` muokataan, kaikki käännettyyn käyttöliittymään `mainWindow_ui.py` tehdyt muutokset menetetään. Tästä syystä kaikki oma koodi pitäisi kirjoittaa varsinaiseen ohjelmatiedostoon `mainWindow.py`. Seuraavassa esimerkissä on malline, jonka avulla voi yhdistää käyttöliittymän varsinaiseen ohjelmatiedostoon.
