@@ -15,7 +15,7 @@ Windows-maailmassa käytettävät käsitteet:
 
 ## QThread-säikeistys
 
-Pyside6-sovelluksissa kannattaa käyttää Qt:n omaa säikeistystä. Se saadaan käyttöön ottamalla `QThreadPool` ja `Slot` osaksi sovellusta. Toiminnolle, jota halutaan suorittaa omana säikeenään, luodaan slotti. Sen lisäksi luodaan toinen slotti, joka muodostaa säikeen ja puolestaan kutsuu ensimmäistä slottia, joka suorittaa varsinaisen toiminnon. Seuraavassa esimerkissä toistetaan `wav`-tiedosto omana säikeenään, jolloin käyttöliittymä pysyy responsiivisena myös äänitiedoston toiston aikana. `playWavFile(self)`-metodi on määritelty slotiksi käyttämällä erillistä dekoraattoria `@Slot()`. Tämä on varsinainen äänitiedoston toistorutiini. Sitä kutsutaan toisesta metodista `playWavFileThread(self)`, joka luo säikeen, jossa kutsutaan `playWavFile(self)`-metodia.
+PySide6-sovelluksissa kannattaa käyttää Qt:n omaa säikeistystä. Se saadaan käyttöön ottamalla `QThreadPool` ja `Slot` osaksi sovellusta. Toiminnolle, jota halutaan suorittaa omana säikeenään, luodaan slotti. Sen lisäksi luodaan toinen slotti, joka muodostaa säikeen ja puolestaan kutsuu ensimmäistä slottia, joka suorittaa varsinaisen toiminnon. Seuraavassa esimerkissä toistetaan `wav`-tiedosto omana säikeenään, jolloin käyttöliittymä pysyy responsiivisena myös äänitiedoston toiston aikana. `playWavFile(self)`-metodi on määritelty slotiksi käyttämällä erillistä dekoraattoria `@Slot()`. Tämä on varsinainen äänitiedoston toistorutiini. Sitä kutsutaan toisesta metodista `playWavFileThread(self)`, joka luo säikeen, jossa kutsutaan `playWavFile(self)`-metodia.
 
 ```python
 # PYSIDE6-MALLINE SOVELLUKSEN PÄÄIKKUNAN LUOMISEEN
