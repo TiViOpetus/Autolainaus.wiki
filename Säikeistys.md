@@ -3,7 +3,7 @@ Monimutkaiset ja prosessori-intensiiviset toiminnot voivat aiheuttaa käyttölii
 
 Koodista, joka estää käyttöliittymän käyttämisen käytetään usein termiä **blocking code** ja sellaisesta koodista, jonka suorittaminen ei estä pääohjelman suoritusta tai käyttöliittymää toimimasta termiä **non-blocking code**. Helpoin tapa hallita koodia on säikeistäminen (multithreading). Kaikki ohjelmointikielet eivät kuitenkaan tue säikeistystä. Esim. JavaScript ei tue sitä, ja siinä joudutaan totetuttamaan non-blocking code käyttämällä erilaisia asynkronisia funktiorakenteita. Yleensä ne tekevät koodista vaikeasti luettavaa. Pythonissa on suora säikeistyksen tuki. Lisäksi **QtCore** tarjoaa omat säikeistysvälineet graafisiin sovelluksiin.
 
-Windows-maailmassa käytettävät käsitteet
+Windows-maailmassa käytettävät käsitteet:
 
 * **Prosessi (process)** on ohjelman tekemä muistivaraus koneen keskusmuistissa, sitä ei suoriteta.
 * Säie on ohjelman osa, jonka **prosessoriydin (core)** suorittaa.
@@ -12,6 +12,10 @@ Windows-maailmassa käytettävät käsitteet
 * Pääsäie voi käynnistää **alisäikeitä (subthread)**, joiden virheet eivät kaada pääsäiettä.
 * Alisäikeitä luodaan yleensä tiedostonkäsittelyä, video- ja audiovirtaa (stream) varten.
 * **Prioriteetti (priority)** määrittelee kuinka usein käyttöjärjestelmä antaa säikeelle prosessoriaikaa. Ohjelmoija määrittelee säikeen ns. **perusprioriteetin (base priority)**, jota käyttöjärjestelmä nostaa tai laskee tarpeen mukaan. Useimmissa tilanteissa prioriteetti jätetään määrittelemättä, jolloin se on **normaali (normal)**.
+
+## QThead-säikeistys
+
+Pyside6-sovelluksissa kannattaa käyttää Qt:n omaa säikeistystä. Se saadaan käyttöön ottamalla `QThreadPool` ja `Slot` osaksi sovellusta. Toiminnolle, jota halutaan suorittaa omana säikeenään, luodaan slotti. Sen lisäksi luodaan toinen slotti, joka muodostaa säikeen ja puolestaan kutsuu ensimmäistä slottia, joka suorittaa varsinaisen toiminnon. Seuraavassa esimerkissä toistetaan `wav`-tiedosto omana säikeenään, jolloin käyttöliittymä pysyy responsiivisena myös äänitiedoston toiston aikana. `playWavFile(self)`-metodi on määritelty slotiksi käyttämällä erillistä dekoraattoria `@Slot()`. Tämä on varsinainen äänitiedoston toistorutiini. Sitä kutsutaan toisesta metodista `playWavFileThread(self)`, joka luo säikeen, jossa kutsutaan `playWavFile(self)`-metodia.
 
 ```python
 # PYSIDE6-MALLINE SOVELLUKSEN PÄÄIKKUNAN LUOMISEEN
