@@ -85,7 +85,50 @@ window = MainWindow()
 window.show()
 
 # Käynnistetään sovellus ja tapahtumienkäsittelijä
-app.exec()
-
-    
+app.exec()    
 ```
+
+## Python-säikeistys
+Itse ohjelmointikieli sisältää säikeistyksen. Sitä voi käyttää suoraan tai säievarantoa hyödyntämällä. Seuraavassa esimerkissä on luotu säie, jota suoritetaan varsinaisen pääsäikeen rinnalla:
+
+```python
+# PYTHONIN PERUSSÄIKEISTYS
+# ========================
+
+import threading # Säikeistyksen tuki
+import time
+
+def longLastingFucntion(parameter):
+    time.sleep(10) # Odotetaan 10 sekuntia
+    print(parameter)
+
+if __name__ == "__main__":
+
+    # Luodaan säie, joka kutsuu longLastingFunktiota, funktion argumentit annetaan monikkona, vaikka niitä on vain yksi -> args=('hippopotamus',)
+    thread1 = threading.Thread(target=longLastingFucntion, args=('Hippopotamus',))
+    thread1.start()
+    print('Valmis')
+```
+
+Ohjelma tulostaa ensin valmis, koska pääsäiettä suoritetaan samalla kun `thread1`-säikeen suoritus on edelleen käynnissä
+
+Jos halutaan, että pääsäie odottaa alisäikeen valmistumista käytetään `join()`-funktiota:
+
+```python
+import threading # Säikeistyksen tuki
+import time
+
+def longLastingFucntion(parameter):
+    time.sleep(10) # Odotetaan 10 sekuntia
+    print(parameter)
+
+if __name__ == "__main__":
+
+    # Luodaan säie, joka kutsuu longLastingFunktiota, funktion argumentit annetaan monikkona, vaikka niitä on vain yksi -> args=('hippopotamus',)
+    thread1 = threading.Thread(target=longLastingFucntion, args=('Hippopotamus',))
+    thread1.start()
+    thread1.join() # Odotetaan kunnes säikeen suoritus päättyy
+    print('Valmis')
+```
+
+Jos ei ole varmuutta säikeen suorituksen onnistumisesta, säikeen valmistusmisen odottamiseen voidaan määritellä aikakatkaisu (timeout) sekunteina, esim. `thread1.join(30), jolloin valmistumista odotetaan enintään 30 sekuntia. Jos säie ei valmistu siihen mennessä pääsäikeen suoritusta jatketaan.
