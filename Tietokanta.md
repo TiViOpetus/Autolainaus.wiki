@@ -182,4 +182,11 @@ SELECT ajossa.rekisterinumero, merkki, malli, henkilomaara
 FROM public.ajossa, public.auto
 WHERE ajossa.rekisterinumero = auto.rekisterinumero;
 ```
-Edellisessä esimerkissä on käytetty perinteistä `WHERE`-ehtoa. Nykyaikaisempi tapa on käyttää ns. liitosehtoja (join)
+Edellisessä esimerkissä on käytetty perinteistä `WHERE`-ehtoa. Nykyaikaisempi tapa on käyttää ns. liitosehtoja (join):
+
+```sql
+-- Sisäliitos INNER JOIN liittää taulun ja näkymän toisiinsa oikealla talvalla
+SELECT ajossa.rekisterinumero, merkki, malli, henkilomaara
+FROM public.ajossa INNER JOIN public.auto ON ajossa.rekisterinumero = auto.rekisterinumero; 
+
+```
