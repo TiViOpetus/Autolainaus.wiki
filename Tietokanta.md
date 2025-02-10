@@ -174,3 +174,12 @@ SELECT rekisterinumero FROM public.auto
 	ORDER BY rekisterinumero ASC 
 ```
 Tämä alikysely on taas tallennettu nimellä `public.vapaana`
+
+Peruskäyttäjän käyttöliittymää varten tehtiin näkymä seuraavan kyselyn avulla:
+
+```sql
+SELECT ajossa.rekisterinumero, merkki, malli, henkilomaara
+FROM public.ajossa, public.auto
+WHERE ajossa.rekisterinumero = auto.rekisterinumero;
+```
+Edellisessä esimerkissä on käytetty perinteistä `WHERE`-ehtoa. Nykyaikaisempi tapa on käyttää ns. liitosehtoja (join)
