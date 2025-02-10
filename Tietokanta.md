@@ -186,6 +186,8 @@ Edellisessä esimerkissä on käytetty perinteistä `WHERE`-ehtoa. Nykyaikaisemp
 
 ```sql
 -- Sisäliitos INNER JOIN liittää taulun ja näkymän toisiinsa oikealla talvalla
+-- rekisterinumero-sarake löytyy molemmista, joten sen yhteydessä on näkymän nimi
+-- merkki, malli ja henkilomaara on vain autotaulussa, jolloin taulun nimeä ei tarvita
 SELECT ajossa.rekisterinumero, merkki, malli, henkilomaara
 FROM public.ajossa INNER JOIN public.auto ON ajossa.rekisterinumero = auto.rekisterinumero; 
 
