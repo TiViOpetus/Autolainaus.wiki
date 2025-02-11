@@ -132,3 +132,34 @@ if __name__ == "__main__":
 ```
 
 Jos ei ole varmuutta säikeen suorituksen onnistumisesta, säikeen valmistusmisen odottamiseen voidaan määritellä aikakatkaisu (timeout) sekunteina, esim. `thread1.join(30)`, jolloin valmistumista odotetaan enintään 30 sekuntia. Jos säie ei valmistu siihen mennessä, pääsäikeen suoritusta jatketaan.
+
+Edellisessä esimerkissä käyttöliittymät ovat yksinkertaisia ja niiden ajoituksessa ei ole ongelmia. PySide6:n `@Slot()`-dekoraattorin kanssa saattaa joutua käyttämään perinteistä `lambda`-välittäjäfunktiota ja luoda säievaranto käyttämällä `globalInstance()`-metodia, kuten seuraavassa esimerkissä on tehyty
+
+```python
+# Määritellään luokka, joka perii QMainWindow- ja Ui_MainWindow-luokan
+class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
+    """A class for creating a main window for the application"""
+    
+    # Määritellään olionmuodostin ja kutsutaan yliluokkien muodostimia
+    def __init__(self):
+        super().__init__()
+
+        # Luodaan säikeistystä varten uusi säievaranto
+        self.threadPool = QThreadPool().globalInstance()
+...
+
+    # OHJELMOIDUT SLOTIT
+    # ------------------
+   
+    # Soita parametrina annettu äänistiedosto (työfunktio)
+    @Slot(str)
+    def playSoundFile(self, soundFileName):
+        fileAndPath = 'sounds\\' + soundFileName
+        sound.playWav(fileAndPath)
+    
+    # Säikeen käynnistävä funktio 
+    @Slot(str)
+    def playSoundInTread(self, soundFileName):
+        self.threadPool.start(lambda: self.playSoundFile(soundFileName))
+```
+
