@@ -201,3 +201,14 @@ Tauluja ja näkymiä voidaan liittää eri tavoin toisiinsa. Tietokantapalvelime
 * FULL OUTER JOIN molemmista tauluista valitaan kaikki rivit
 * NATURAL JOIN yhdistää taulut kuten INNER JOIN, mutta sarakenimiä ei määritellä erikseen, ei suositeltava tapa, eikä tuettu kaikissa palvelimissa
 * CROSS JOIN tulosjoukossa vasemman taulun rivimäärä x oikean taulun rivimäärä tuloksia -> puutaheinää
+
+Seuraavassa esimerkissä on vasen ulkoliitos, jolla saadaan kaikki opiskelija ja heidän palauttamattomat lainauksensa:
+
+```sql
+SELECT etunimi, sukunimi, ryhma, rekisterinumero
+	FROM public.lainaaja LEFT OUTER JOIN public.lainaus ON lainaaja.hetu = lainaus.hetu
+	WHERE palautus IS NULL;
+```
+Tulosjoukko näyttää seuraavalta:
+
+![image](https://github.com/user-attachments/assets/e4339524-70a0-46d0-a413-27598e2a0ee4)
