@@ -1,22 +1,33 @@
-# Päivämäärävalitsin
-QtDesignerissa on **Date Edit** elementti (`QDateEdit`), johon voidaan syöttää päivämääriä. Elementin lisäominaisuuksista se saadaan muuettua kalenterikontrolliksi valitsemalla **calendarPopup**-valinta.
+# Päivämäärävalitsin ja kellonajanvalitsin
+QtDesignerissa on **Date Edit**-elementti (`QDateEdit`), johon voidaan syöttää päivämääriä. Elementin lisäominaisuuksista se saadaan muutettua kalenterikontrolliksi valitsemalla **calendarPopup**-valinta.
 
-Kalenterikontrollista valittuun päivämäärää voidaan lukea seuraavasti:
+Kellonajat voidaan valita **Time Edit**-elementillä (`QTimeEdit`).
+
+![image](https://github.com/user-attachments/assets/4db2fb49-ffbb-4d69-93ed-9b8d308bc9de)
+
+
+Kontrolleista valittut päivämäärät ja kellonajat voidaan lukea seuraavasti:
 
 ```python
 # OHJELMOIDUT SIGNAALIT
         # ---------------------
         
-        # Kun päivämäärävalitsinta on päivitetty kutsutaan slottia
-        self.ui.dateEdit.dateChanged.connect(self.getDate)
-        
-          	
+        self.ui.dateEdit.dateChanged.connect(self.getDate) # Päivämäärä
+        self.ui.timeEdit.timeChanged.connect(self.getTime) # Kellonaika
+
+
     # OHJELMOIDUT SLOTIT
     # ------------------
 
     # Päivämäärävalitsimen metodi
     def getDate(self):
-        pythonDate = self.ui.dateEdit.date().toPython() # Python päivä 2025-03-06
-        osDefaultDate = self.ui.dateEdit.date().toString() # Käyttöjärjestelmän oletusmuoto Thu Mar 6 2025
+        date = self.ui.dateEdit.date().toPython() # -> objektina 2025-03-24
+        self.ui.dateLabel.setText(str(date)) # Muutetaan merkkijonoksi ja päivitetään indikaattoria
+
+    # Kellonaikavalitsimen metodi
+    def getTime(self):
+        time = self.ui.timeEdit.time().toPython() # -> objektina 10:05:32
+        self.ui.timeLabel.setText(str(time)) # Muutetaan merkkijonoksi ja päivitetään indikaattoria 
+
 ```
 
