@@ -16,7 +16,7 @@ Kalenterikontrollista valittuun päivämäärää voidaan lukea seuraavasti:
 
     # Päivämäärävalitsimen metodi
     def getDate(self):
-        pythonDate = self.ui.dateEdit.date().toPython # Python päivä 2025-03-06
-        osDefaultDate = self.ui.dateEdit.date().toString # Käyttöjärjestelmän oletusmuoto Thu Mar 6 2025
+        pythonDate = self.ui.dateEdit.date().toPython() # Python päivä 2025-03-06
+        osDefaultDate = self.ui.dateEdit.date().toString() # Käyttöjärjestelmän oletusmuoto Thu Mar 6 2025
 ```
 
